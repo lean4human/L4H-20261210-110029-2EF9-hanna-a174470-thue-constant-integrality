@@ -24,6 +24,30 @@
           "value": "猜想考察由 Thue 常数的二进制数位构成的形式指数级数中，是否每一项的系数都能消去分母。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero digit is explicit. The exponent has constant term zero and the resulting coefficient in degree zero is one, within the stated quantifiers.",
+        "correspondence": {
+          "conclusion": "The specified series exists, and for every such series and natural degree the coefficient equals the rational cast of an integer.",
+          "correspondence": "The exponent agrees coefficientwise, PowerSeries.subst forms the exponential of the zero-constant input, and the final equality tests the ordinary coefficients.",
+          "definitions": "A014578 supplies the binary digits, realized by 3-adic valuation parity at positive indices and a zero digit at index zero. The integer logarithmic weights are b(n)3^n.",
+          "hypotheses": "The base is three, the exponent starts at degree one, and the series is formal over ℚ. Coefficient degrees satisfy only the natural-number condition.",
+          "reviewer": "site-review-_mSosWzzhTnNN3sVR3fv046IohJpcoNYEiknO1z5PwI",
+          "scope": "The fixed-base A174470 conjecture is scoped separately from the variable-base and prime-invariant-weight questions in the TrureTuring archive.",
+          "source_statement": "A174470 names the ordinary generating function and asks in its sole COMMENTS line whether the sequence consists entirely of integers."
+        },
+        "dependencies": "Mathlib provides formal power series and valuations. The digit sequence is the A014578 reference made in the primary OEIS entry.",
+        "domains": "Input indices and coefficient degrees are natural numbers, weights and witnesses are integers, and the formal series and its coefficients are over ℚ.",
+        "evidence": {
+          "audit_sha256": "ffa5c832cb590154b8ca0915dad3b7a506643adec6a3b643f615390257bed0eb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a6dcc47fc887f8383f132a483e00fd4071df1cca8e7329de94903bb058467160"
+        },
+        "nonvacuity": "The right-hand side of the equality gives a witness of existence by reflexivity. The integrality implication applies to this series.",
+        "preparer": "site-publication-6cbfefc841ffd9dd97d712db1e9402a884523b8c",
+        "reviewer": "site-review-_mSosWzzhTnNN3sVR3fv046IohJpcoNYEiknO1z5PwI",
+        "source_sha256": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905",
+        "target_digest": "fc053e7a0ffe57dcf437c1427996eeee4aac9d0a1ee3701a9b47e260b41fa540"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6cbfefc841ffd9dd97d712db1e9402a884523b8c",
         "sha256": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fc053e7a0ffe57dcf437c1427996eeee4aac9d0a1ee3701a9b47e260b41fa540"
     }
   }
