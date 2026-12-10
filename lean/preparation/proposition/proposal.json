@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $b(n)=\\mathrm{A014578}(n)$ be the digits of the binary expansion of the Thue constant, also called Roth’s constant. In the OEIS indexing, $b(0)=0$. For $n\\ge1$, $b(n)=1$ if the $3$-adic valuation $v_3(n)$ is even and $b(n)=0$ if it is odd.",
+      "id": "oeis-digits",
+      "lean_fragment": "def HannaA174470.b (n : ℕ) : ℤ :=\n  if n = 0 then 0 else if padicValNat 3 n % 2 = 0 then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(x)=\\exp\\!\\left(\\sum_{n\\ge1}\\frac{b(n)(3x)^n}{n}\\right)\n$$",
+      "id": "logarithmic-weights",
+      "lean_fragment": "def HannaA174470.c (n : ℕ) : ℤ :=\n  HannaA174470.b n * (3 : ℤ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum in the exponent has zero coefficient in degree zero, so the exponential is taken in the ring $\\mathbb Q[[x]]$ of rational formal power series.",
+      "id": "formal-exponential",
+      "lean_fragment": "noncomputable def HannaA174470.IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  A = PowerSeries.subst\n    (PowerSeries.mk fun n => (HannaA174470.c n : ℚ) / n)\n    (PowerSeries.exp ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the specified series exists in $\\mathbb Q[[x]]$",
+      "id": "series-existence",
+      "lean_fragment": "(∃ A : PowerSeries ℚ, HannaA174470.IsSourceSeries A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every series $F$ given by this formula and every natural-number degree $N$, there is an integer $z$ with $[x^N]F(x)=z$.",
+      "id": "all-coefficients-integral",
+      "lean_fragment": "∀ A : PowerSeries ℚ, HannaA174470.IsSourceSeries A →\n      ∀ N : ℕ, ∃ z : ℤ, PowerSeries.coeff N A = (z : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6cbfefc841ffd9dd97d712db1e9402a884523b8c",
+  "reading": {
+    "en": {
+      "contribution": "The proposition fixes the rational formal series, asserts its existence, and tests coefficient integrality at every natural degree including zero.",
+      "credit": "Paul D. Hanna posed the conjecture in OEIS A174470. Its AUTHOR field dates the entry to March 28, 2010. TrureTuring supplies the later Lean result and A014578 identifies the underlying digit sequence.",
+      "motivation": "Hanna’s example asks whether all denominators disappear in the ordinary coefficients of a formal exponential formed from the Thue constant’s binary digits.",
+      "statement": "Prove or disprove that the ordinary generating series\n$$\nF(x)=\\exp\\!\\left(\\sum_{n\\ge1}\\frac{b(n)(3x)^n}{n}\\right)\n$$\nhas integer coefficients. More precisely, the specified series exists in $\\mathbb Q[[x]]$, and for every series $F$ given by this formula and every natural-number degree $N$, there is an integer $z$ with $[x^N]F(x)=z$.",
+      "title": "Hanna’s integrality conjecture for the Thue constant generating series (OEIS A174470)"
+    },
+    "zh": {
+      "contribution": "该命题固定有理形式指数级数并要求它存在，还要求包括零次项在内的每个普通系数都是整数。",
+      "credit": "猜想见 Paul D. Hanna 的 OEIS A174470，AUTHOR 栏将条目日期记为 2010 年 3 月 28 日。A014578 给出所用数位序列，后续的 Lean 解答由所引 TrureTuring 定理给出。",
+      "motivation": "Hanna 的例子询问，由 Thue 常数的二进制数位构成的形式指数，其普通系数中的分母是否全部消去。",
+      "statement": "证明或否证下列普通生成级数的系数都是整数。\n$$\nF(x)=\\exp\\!\\left(\\sum_{n\\ge1}\\frac{b(n)(3x)^n}{n}\\right).\n$$\n确切地说，该式所规定的级数在 $\\mathbb Q[[x]]$ 中存在，且对每个满足该式的级数 $F$ 及每个自然数次数 $N$，都有整数 $z$ 使得 $[x^N]F(x)=z$。",
+      "title": "Hanna 的 Thue 常数生成级数整性猜想（OEIS A174470）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-110029-2EF9-hanna-a174470-thue-constant-integrality",
+  "review_scope": {
+    "boundary_cases": "The zero digit is explicit. The exponent has constant term zero and the resulting coefficient in degree zero is one, within the stated quantifiers.",
+    "correspondence": {
+      "conclusion": "The specified series exists, and for every such series and natural degree the coefficient equals the rational cast of an integer.",
+      "correspondence": "The exponent agrees coefficientwise, PowerSeries.subst forms the exponential of the zero-constant input, and the final equality tests the ordinary coefficients.",
+      "definitions": "A014578 supplies the binary digits, realized by 3-adic valuation parity at positive indices and a zero digit at index zero. The integer logarithmic weights are b(n)3^n.",
+      "hypotheses": "The base is three, the exponent starts at degree one, and the series is formal over ℚ. Coefficient degrees satisfy only the natural-number condition.",
+      "reviewer": "site-review-_mSosWzzhTnNN3sVR3fv046IohJpcoNYEiknO1z5PwI",
+      "scope": "The fixed-base A174470 conjecture is scoped separately from the variable-base and prime-invariant-weight questions in the TrureTuring archive.",
+      "source_statement": "A174470 names the ordinary generating function and asks in its sole COMMENTS line whether the sequence consists entirely of integers."
+    },
+    "dependencies": "Mathlib provides formal power series and valuations. The digit sequence is the A014578 reference made in the primary OEIS entry.",
+    "domains": "Input indices and coefficient degrees are natural numbers, weights and witnesses are integers, and the formal series and its coefficients are over ℚ.",
+    "nonvacuity": "The right-hand side of the equality gives a witness of existence by reflexivity. The integrality implication applies to this series.",
+    "preparer": "site-publication-6cbfefc841ffd9dd97d712db1e9402a884523b8c",
+    "reviewer": "site-review-_mSosWzzhTnNN3sVR3fv046IohJpcoNYEiknO1z5PwI",
+    "source_sha256": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905",
+    "target_digest": "fc053e7a0ffe57dcf437c1427996eeee4aac9d0a1ee3701a9b47e260b41fa540"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A174470, revision 2, entry name, OFFSET, and the sole COMMENTS line. “Conjectured to consist entirely of integers.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A174470. TrureTuring proved existence and coefficient integrality at every degree in the cited Lean theorem.",
+    "revision": "6cbfefc841ffd9dd97d712db1e9402a884523b8c",
+    "sha256": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905"
+  },
+  "source_digest": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905",
+  "sources": {
+    "README.md": {
+      "sha256": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The indexed bits of OEIS A014578. -/\ndef HannaA174470.b (n : ℕ) : ℤ :=\n  if n = 0 then 0 else if padicValNat 3 n % 2 = 0 then 1 else 0\n\n/-- The integer weights in the exponent for OEIS A174470. -/\ndef HannaA174470.c (n : ℕ) : ℤ :=\n  HannaA174470.b n * (3 : ℤ) ^ n\n\n/-- A rational series given by the specified formal exponential. -/\nnoncomputable def HannaA174470.IsSourceSeries (A : PowerSeries ℚ) : Prop :=\n  A = PowerSeries.subst\n    (PowerSeries.mk fun n => (HannaA174470.c n : ℚ) / n)\n    (PowerSeries.exp ℚ)\n\n/-- The series exists and its coefficients are integers at every degree. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℚ, HannaA174470.IsSourceSeries A) ∧\n    ∀ A : PowerSeries ℚ, HannaA174470.IsSourceSeries A →\n      ∀ N : ℕ, ∃ z : ℤ, PowerSeries.coeff N A = (z : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "fc053e7a0ffe57dcf437c1427996eeee4aac9d0a1ee3701a9b47e260b41fa540"
+  },
+  "target_id": "proposition"
+}
