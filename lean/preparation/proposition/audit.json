@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index-zero digit is explicitly zero. At n = 1 the valuation is zero and the digit is one.",
+      "clause": "oeis-digits",
+      "conclusion": "The source digit is one for even 3-adic valuation and zero for odd valuation. Lean returns those same integer values.",
+      "definitions": "The source names A014578. For positive n the PARI floor difference at k indicates whether 3 to the k divides n. The finite alternating sum equals one exactly when the valuation is even.",
+      "dependencies": "Mathlib supplies padicValNat and natural remainder. A174470 names A014578 and its PROG code encodes the positive-index bits.",
+      "hypotheses": "The special test for n = 0 precedes the parity rule. Its complementary branch over natural indices is precisely n ≥ 1.",
+      "nonvacuity": "The bits are defined on the entire natural domain. The positive-index branch admits n = 1 and handles both parity cases.",
+      "quantifiers": "The digit function takes every natural index. The valuation rule applies at positive indices with a separate value at zero.",
+      "scope_and_credit": "A014578 is the digit sequence named in Hanna’s entry. The parity test implements the same sequence for this formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The displayed sum begins at one. At degree zero the Lean weight is zero because b(0) = 0, giving the required zero extension.",
+      "clause": "logarithmic-weights",
+      "conclusion": "The Lean weight is b(n)3^n and the rational series constructor divides it by n. This gives the full coefficient of each positive power in the exponent.",
+      "definitions": "The nth summand b(n)(3x)^n/n has rational coefficient b(n)3^n/n at x^n. The integer function c provides its numerator.",
+      "dependencies": "Integer powers supply c. The cast and division occur inside the rational PowerSeries.mk that forms the logarithmic input.",
+      "hypotheses": "The base is the literal integer three, the bit is indexed by n, and division uses that same index cast to ℚ.",
+      "nonvacuity": "The exponent has a nonzero coefficient at degree one because b(1) = 1 and 3^1/1 = 3.",
+      "quantifiers": "The summation uses every positive natural exponent n with fixed base three. The auxiliary integer weight is defined on every natural index.",
+      "scope_and_credit": "Hanna’s original generating function fixes base three. The archive’s equivalence over variable integer bases is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The logarithmic input has constant term zero and the resulting exponential has constant term one, matching the A174470 PROG value at zero.",
+      "clause": "formal-exponential",
+      "conclusion": "The predicate constrains A to equal the displayed formal exponential, determining its coefficients in every degree.",
+      "definitions": "PowerSeries.mk builds the exponent from its coefficients. PowerSeries.subst inserts this input into PowerSeries.exp ℚ and equality fixes the resulting series.",
+      "dependencies": "PowerSeries.mk, PowerSeries.subst and PowerSeries.exp are Mathlib operations. The zero input constant makes the formal composition defined coefficientwise.",
+      "hypotheses": "The input has zero constant coefficient because b(0) is zero and rational division is total at zero. This permits formal composition.",
+      "nonvacuity": "The right-hand substitution expression itself satisfies the equality by reflexivity and therefore supplies a series.",
+      "quantifiers": "The predicate describes a series A in PowerSeries ℚ, and the logarithmic input has one rational coefficient at each natural degree.",
+      "scope_and_credit": "This clause formalizes the exponential in Hanna’s entry as a rational formal power series without analytic convergence assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness is the whole formal series, including its degree-zero coefficient. Positive indexing of the input creates a zero input constant.",
+      "clause": "series-existence",
+      "conclusion": "The left conjunct asserts that there exists a series given by the formula, matching the explicit realization in the manuscript.",
+      "definitions": "Existence refers to the specific formal exponential of the logarithmic sum with Hanna’s integer weights.",
+      "dependencies": "The existence term uses Mathlib’s rational power series construction applied to the source weights.",
+      "hypotheses": "A vanishing input constant allows the particular formal composition, with no external existence premise in the Lean target.",
+      "nonvacuity": "Taking the right-hand substitution expression as A satisfies the equality by reflexivity and supplies the witness.",
+      "quantifiers": "At least one rational formal series must satisfy the source-series predicate, independently of the subsequent universal assertion.",
+      "scope_and_credit": "Hanna’s entry defines the sequence via its generating function. The manuscript spells out the implied realization as a rational formal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET 0,2 and the PROG value at n = 0 put degree zero in scope. Unrestricted natural degrees include that case.",
+      "clause": "all-coefficients-integral",
+      "conclusion": "The target asserts the affirmative integrality conjecture. A proof establishes it and a proof of its negation would disprove the same frozen proposition.",
+      "definitions": "The ordinary coefficient of x^N is PowerSeries.coeff N A. Its integrality is equality with the rational cast of an integer.",
+      "dependencies": "The Mathlib coefficient map uses natural degrees over ℚ. The cast from ℤ expresses precisely integer-valued coefficients.",
+      "hypotheses": "The only condition on A is equality to the specified formal exponential. The natural degree N is unrestricted.",
+      "nonvacuity": "The other conjunct guarantees a series satisfying the antecedent, so all of its degrees are covered by the assertion.",
+      "quantifiers": "The assertion quantifies over every A satisfying the formula and over every N in ℕ. The integer witness can depend on A and N.",
+      "scope_and_credit": "The sole OEIS COMMENTS sentence is Hanna’s conjecture. The fixed TrureTuring result is credited for the later positive formal solution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a6dcc47fc887f8383f132a483e00fd4071df1cca8e7329de94903bb058467160",
+  "repository": "lean4human/L4H-20261210-110029-2EF9-hanna-a174470-thue-constant-integrality",
+  "reviewer_operation": "site-review-_mSosWzzhTnNN3sVR3fv046IohJpcoNYEiknO1z5PwI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A174470 entry name fixes the complete formal exponential at base three, the entry points to A014578 for its bits, and the sole COMMENTS sentence asks for integrality of the entire sequence. OFFSET and PROG establish that degree zero is included. The frozen README and Target account for the zero convention, weighted logarithm, formal composition, realized series, and all-degree integrality in the affirmative direction. The two independently recorded archive extensions have different quantifiers and separate coordinates.",
+  "source_digest": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905",
+  "target_id": "proposition"
+}
