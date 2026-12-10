@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-110029-2EF9-hanna-a174470-thue-constant-integrality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove that the ordinary generating series\n$$\nF(x)=\\exp\\!\\left(\\sum_{n\\ge1}\\frac{b(n)(3x)^n}{n}\\right)\n$$\nhas integer coefficients. More precisely, the specified series exists in $\\mathbb Q[[x]]$, and for every series $F$ given by this formula and every natural-number degree $N$, there is an integer $z$ with $[x^N]F(x)=z$.",
+          "title": "Hanna’s integrality conjecture for the Thue constant generating series (OEIS A174470)",
+          "value": "The conjecture asks whether all denominators cancel in the ordinary coefficients of a formal exponential built from the digits of the Thue constant."
+        },
+        "zh": {
+          "statement": "证明或否证下列普通生成级数的系数都是整数。\n$$\nF(x)=\\exp\\!\\left(\\sum_{n\\ge1}\\frac{b(n)(3x)^n}{n}\\right).\n$$\n确切地说，该式所规定的级数在 $\\mathbb Q[[x]]$ 中存在，且对每个满足该式的级数 $F$ 及每个自然数次数 $N$，都有整数 $z$ 使得 $[x^N]F(x)=z$。",
+          "title": "Hanna 的 Thue 常数生成级数整性猜想（OEIS A174470）",
+          "value": "猜想考察由 Thue 常数的二进制数位构成的形式指数级数中，是否每一项的系数都能消去分母。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A174470, revision 2, entry name, OFFSET, and the sole COMMENTS line. “Conjectured to consist entirely of integers.”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A174470. TrureTuring proved existence and coefficient integrality at every degree in the cited Lean theorem.",
+        "revision": "6cbfefc841ffd9dd97d712db1e9402a884523b8c",
+        "sha256": "b313c30ec06d70858a7a3d90d4eeb053c1c67a35d679b446405fdbe00293d905"
+      },
+      "state": "preparing",
+      "target_digest": "fc053e7a0ffe57dcf437c1427996eeee4aac9d0a1ee3701a9b47e260b41fa540"
+    }
+  }
 }
